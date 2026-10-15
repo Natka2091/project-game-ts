@@ -82,13 +82,17 @@ const onSubmit: SubmitHandler<BookingFormData> = (data) => {
             <div>
                 <label className="block text-sm mb-2 font-light">Number of participants</label>
                 <input
-                    type="number"
-                    placeholder="Number of participants"
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="Кількість учасників"
                     {...register("participants", {
-                        valueAsNumber: true,
+                        setValueAs: (value) => value === "" ? undefined : Number(value),
+                        onChange: (event) => {
+                        event.target.value = event.target.value.replace(/\D/g, "");
+                        },
                     })}
                     className="w-full bg-transparent border border-white rounded-md px-4 py-3 focus:outline-none focus:border-gray-500 transition-colors"
-                />
+                    />
                 
                     <p className="mt-1 text-xs text-red-500">
                         {errors.participants?.message}
@@ -106,7 +110,7 @@ const onSubmit: SubmitHandler<BookingFormData> = (data) => {
                     type="checkbox" 
                     id="agreement" 
                     {...register("agreement")}
-                    className="mt-1"
+                    className="mt-1 accent-[#FF7A00]"
                 />
                 <label 
                     htmlFor="agreement" 
