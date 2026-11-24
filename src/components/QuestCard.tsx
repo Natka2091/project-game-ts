@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { QuestCardProps} from './data';
+import { getImageUrl } from '../api';
 
 export function QuestCard({ quest }: QuestCardProps) {
   return (
@@ -8,7 +9,7 @@ export function QuestCard({ quest }: QuestCardProps) {
       className="group relative block aspect-[1.65] overflow-hidden"
     >
       <img
-        src={quest.image}
+        src={getImageUrl(quest.image)}
         alt={quest.title}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
@@ -21,7 +22,7 @@ export function QuestCard({ quest }: QuestCardProps) {
         </h2>
 
         <div className="mt-1 flex gap-4 text-xs text-zinc-300">
-          <span>{quest.players}</span>
+          <span>{quest.minPlayers}-{quest.maxPlayers} pl</span>
           <span>{quest.difficulty}</span>
         </div>
 

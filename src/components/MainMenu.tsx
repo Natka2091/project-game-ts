@@ -1,9 +1,32 @@
+import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { categories, quests } from './data';
+import { categories, type Quest } from './data';
 import { QuestCard } from './QuestCard';
+import { getAllQuests } from '../api';
 
 export function MainMenu() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [quests, setQuests] = useState<Quest[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function loadQuests() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const data = await getAllQuests();
+        setQuests(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to load quests');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadQuests();
+  }, []);
+
 
   const categoryParam = searchParams.get('category');
 
@@ -66,12 +89,20 @@ export function MainMenu() {
         </section>
 
         <section className="min-h-0 flex-1 overflow-y-auto pt-5 scrollbar-thumb-zinc-700/60 scrollbar-track-transparent">
-          <div className="grid grid-cols-3 gap-4 pb-10">
-            {filteredQuests.map((quest) => (
-              <QuestCard key={quest.id} quest={quest} />
-            ))}
-          </div>
-        </section>
+          {isLoading && (
+            <p className="text-center text-zinc-400">Loading quests...</p>
+          )}
+
+          {error && <p className="text-center text-red-500">{error}</p>}
+
+          {!isLoading && !error && (
+            <div className="grid grid-cols-3 gap-4 pb-10">
+              {filteredQuests.map((quest) => (
+                <QuestCard key={quest.id} quest={quest} />
+              ))}
+            </div>
+          )}
+        </section> 
       </div>
     </main>
   );
