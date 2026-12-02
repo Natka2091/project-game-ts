@@ -1,11 +1,6 @@
 import type { Quest } from './components/data';
 
 const API_URL = 'http://localhost:1000';
-const IMAGES_URL = 'https://raw.githubusercontent.com/Natka2091/quest-images/main';
-
-export function getImageUrl(fileName: string): string {
-  return `${IMAGES_URL}/${fileName}`;
-}
 
 export async function getAllQuests(): Promise<Quest[]> {
   const response = await fetch(`${API_URL}/quests`);
