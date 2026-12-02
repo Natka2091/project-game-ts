@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import type { Quest } from './data';
-import { getQuestBySlug, getImageUrl } from '../api';
+import { getQuestBySlug} from '../api';
 
 export function QuestPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -12,13 +12,13 @@ export function QuestPage() {
   const [error, setError] = useState<boolean>(false);
 
   useEffect(() => {
-    if (!slug) return;
-
+    
     async function loadQuest() {
       try {
         setIsLoading(true);
         setError(false);
-        const data = await getQuestBySlug(slug!);
+        if (!slug) return;
+        const data = await getQuestBySlug(slug);
         setQuest(data);
       } catch {
         setError(true);
@@ -57,7 +57,7 @@ export function QuestPage() {
     <main
       className="relative min-h-screen bg-cover bg-center bg-no-repeat text-white"
       style={{
-        backgroundImage: `url(${getImageUrl(quest.imageBig)})`,
+        backgroundImage: `url(${quest.imageBig})`,
       }}
     >
       <div className="absolute inset-0 bg-black/55" />
