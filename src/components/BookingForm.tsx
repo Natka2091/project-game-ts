@@ -47,7 +47,7 @@ export function BookingForm() {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 backdrop-blur-sm">
       <div className="w-full max-w-120 bg-[#121212] p-8 text-white">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-3xl font-bold">Leave an application</h2>

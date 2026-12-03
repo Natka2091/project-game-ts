@@ -66,7 +66,7 @@ export function ContactsPage() {
                 </div>
               </div>
 
-              <div className="h-[315px] w-full overflow-hidden">
+              <div className="h-78.75 w-full overflow-hidden">
                 <Map />
               </div>
 

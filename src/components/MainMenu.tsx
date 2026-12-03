@@ -80,7 +80,7 @@ export function MainMenu() {
                   {category.name}
 
                   {selectedCategory === category.name ? (
-                    <span className="absolute -bottom-2 left-0 h-[2px] w-full bg-[#FF7A00]" />
+                    <span className="absolute -bottom-2 left-0 h-0.5 w-full bg-[#FF7A00]" />
                   ) : null}
                 </span>
               </button>

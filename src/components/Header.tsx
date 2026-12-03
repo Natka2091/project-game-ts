@@ -21,7 +21,7 @@ export function Header() {
           <img
             src={mainlogo}
             alt="Escape Room"
-            className="h-[50px] w-[134px] object-contain"
+            className="h-12.5 w-33.5 object-contain"
           />
         </Link>
 
